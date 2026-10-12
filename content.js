@@ -53,24 +53,26 @@
   };
 
   // The React list (react-app[app-name="pull-requests"]). Its class names are
-  // CSS-module hashes — PullsListItem-module__listItem__CSciQ — and the hash
-  // suffix changes on every GitHub deploy, so match on the stable module-name
-  // prefix only. Never hard-code the hash.
+  // build hashes — once PullsListItem-module__listItem__CSciQ, now just
+  // listItem__X41oTe — so they can't be matched at all. Use the data-* and id
+  // hooks the ListView component emits instead. Never match on a class name.
+  const ROW_SELECTOR = 'li:has([data-testid="listitem-title-link"])';
+
   const NEW_ADAPTER = {
     name: 'react',
 
     listRoot() {
-      const ul = document.querySelector('ul[class*="ListView-module__ul"]');
-      if (!ul || !ul.querySelector('li[class*="PullsListItem-module__listItem"]')) {
+      const ul = document.querySelector('ul[data-listview-component="items-list"]');
+      if (!ul || !ul.querySelector(ROW_SELECTOR)) {
         return null;
       }
       // Observe the container rather than the <ul>: pagination and filtering
       // swap the whole list out, which would orphan an observer bound to the ul.
-      return ul.closest('[class*="SharedListContainer-module__listContainer"]') || ul;
+      return ul.closest('[id$="-list-view-container"]') || ul;
     },
 
     rows(root) {
-      return root.querySelectorAll('li[class*="PullsListItem-module__listItem"]');
+      return root.querySelectorAll(ROW_SELECTOR);
     },
 
     signals(row) {

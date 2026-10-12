@@ -123,16 +123,17 @@ state, so `content.js` detects which one is present instead of assuming either:
 
 | | New (React) view | Legacy view |
 |---|---|---|
-| List root | `[class*="SharedListContainer-module__listContainer"]` | `.js-navigation-container` |
-| Row | `li[class*="PullsListItem-module__listItem"]` | `.js-issue-row` |
+| List root | `ul[data-listview-component="items-list"]` (observed via its `[id$="-list-view-container"]` parent) | `.js-navigation-container` |
+| Row | `li:has([data-testid="listitem-title-link"])` | `.js-issue-row` |
 | Labels | `[aria-label^="Filter by label "]` | `.IssueLabel, .Label` |
 | Review state | `[data-testid="review-decision-icon"]` | row text |
 | Draft | `[aria-label="Draft pull request"]` | not detected (see below) |
 
-The React view's class names are CSS-module hashes such as
-`PullsListItem-module__listItem__CSciQ`. **The hash suffix changes on every
-GitHub deploy**, so selectors match the stable module-name prefix with `class*=`
-and must never hard-code the hash.
+The React view's class names are build hashes. They used to keep a readable
+module prefix (`PullsListItem-module__listItem__CSciQ`), but GitHub has since
+dropped it (`listItem__X41oTe`), which silently broke prefix matching. **Never
+select on a React-view class name**; use the `data-*`, `id` and `aria-*` hooks
+above instead.
 
 The legacy adapter's draft check is a deliberate no-op: that view marks drafts
 differently, and it cannot be exercised while signed in (GitHub serves the React
