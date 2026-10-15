@@ -181,8 +181,10 @@
     const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
     const data = doc.querySelector('script[data-target="react-app.embeddedData"]');
     const content = data && JSON.parse(data.textContent).payload?.repoPullsDashboardContentRoute;
-    if (!content?.results) throw new Error(`payload not found for "${query}"`);
-    return content;
+    if (!content) throw new Error(`payload not found for "${query}"`);
+    // A query with no matches omits `results` and `totalPages` entirely rather
+    // than sending an empty list.
+    return { results: [], totalPages: 1, ...content };
   }
 
   async function fetchPRNumbers(query) {
