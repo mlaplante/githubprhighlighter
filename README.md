@@ -96,8 +96,7 @@ You can also customize the highlight styling in `styles.css`:
 
 ### Permissions
 
-- `activeTab`: Access to the current tab
-- `https://github.com/*`: Access to GitHub pages
+None beyond its content script, which runs only on `https://github.com/*`. The review-request lookups are same-origin requests from the GitHub page itself, so no extra host or tab permission is needed.
 
 ### Browser Support
 

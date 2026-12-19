@@ -452,6 +452,10 @@
       return result;
     };
   }
+  // Content scripts run in an isolated world, so the history patch above only
+  // sees this script's own calls, not GitHub's. The Navigation API's events
+  // reach every world, so use it to catch GitHub's client-side navigations.
+  window.navigation?.addEventListener('navigatesuccess', onNavigate);
   window.addEventListener('popstate', onNavigate);
   document.addEventListener('turbo:load', onNavigate);
 

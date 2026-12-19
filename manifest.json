@@ -4,12 +4,6 @@
   "version": "3.2.2",
   "description": "Highlights pull requests that are ready to be merged on GitHub",
   "author": "mlaplante",
-  "permissions": [
-    "activeTab"
-  ],
-  "host_permissions": [
-    "https://github.com/*"
-  ],
   "content_scripts": [
     {
       "matches": [
